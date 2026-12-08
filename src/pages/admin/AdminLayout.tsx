@@ -118,7 +118,7 @@ export default function AdminLayout() {
             : `Manage ${shell.data.unity?.name ?? 'your network'}.`
         }
       />
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="admin-stats">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-1 lg:grid-cols-4" data-tour="admin-stats">
         <StatCard label="Active members" value={groups.active.length} />
         <StatCard label="Applications waiting" value={groups.pending.length} />
         <StatCard label="Verified meetings" value={confirmed} />

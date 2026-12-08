@@ -4,9 +4,10 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #fafaf8;
+  --color-canvas: #f4f3ef;
   --color-surface: #ffffff;
-  --color-sunken: #f4f4f2;
+  --color-sunken: #ebe9e4;
+  --color-sunken-strong: #dedbd4;
   --color-line: #e7e5e4;
   --color-line-soft: #f1f0ee;
   --color-ink: #18181b;
@@ -42,18 +43,21 @@
 }
 
 @layer components {
+  /* Figures: the text face, with digits that line up. */
   .num {
-    @apply font-mono;
     font-variant-numeric: tabular-nums;
   }
+  /* Real codes only: member IDs, network IDs. */
+  .code {
+    @apply font-mono text-[0.92em];
+  }
+  /* A region that must stand apart gets a solid fill, never an outline. */
   .card {
-    @apply rounded-xl border border-line bg-surface;
+    @apply rounded-md bg-surface;
   }
+  /* Form fields keep their outline: it tells you where to type. */
   .field {
-    @apply h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink transition-colors placeholder:text-ink-muted hover:border-zinc-300 focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/15;
-  }
-  .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.08em] text-ink-muted;
+    @apply h-10 w-full rounded-md border border-zinc-300 bg-surface px-3 text-sm text-ink transition-colors placeholder:text-ink-muted hover:border-zinc-400 focus:border-accent focus:outline-none;
   }
 }
 

@@ -11,9 +11,9 @@ interface Props {
 }
 
 const STRENGTH_STYLE = {
-  strong: 'bg-accent-soft text-accent-ink',
-  medium: 'bg-sunken text-ink-soft',
-  weak: 'bg-transparent text-ink-muted',
+  strong: 'text-accent-ink',
+  medium: 'text-ink-soft',
+  weak: 'text-ink-muted',
 } as const;
 
 const slide = {
@@ -48,7 +48,7 @@ function Overview({ network, homeId, onSelect }: Omit<Props, 'selectedId'>) {
   const top = ranked[0]?.meetings || 1;
   return (
     <>
-      <div className="border-b border-line px-4 py-3">
+      <div className="px-4 py-3">
         <h2 className="text-sm font-semibold">Most active organisations</h2>
         <p className="text-xs text-ink-muted">Select one, or a node in the graph, to see its partners.</p>
       </div>
@@ -58,7 +58,7 @@ function Overview({ network, homeId, onSelect }: Omit<Props, 'selectedId'>) {
             <button
               type="button"
               onClick={() => onSelect(n.id)}
-              className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-sunken"
+              className="group flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-sunken"
             >
               <span className="num w-5 text-xs text-ink-muted">{i + 1}</span>
               <Dot color={sectorColor(n.sector)} />
@@ -67,9 +67,9 @@ function Overview({ network, homeId, onSelect }: Omit<Props, 'selectedId'>) {
                   {n.name}
                   {n.id === homeId && <span className="ml-1.5 text-xs font-normal text-accent">you</span>}
                 </span>
-                <span className="mt-1 block h-1 overflow-hidden rounded-full bg-line-soft">
+                <span className="mt-1 block h-1 overflow-hidden bg-line-soft">
                   <motion.span
-                    className="block h-full rounded-full bg-zinc-300 group-hover:bg-accent"
+                    className="block h-full bg-zinc-400 group-hover:bg-accent"
                     initial={{ width: 0 }}
                     animate={{ width: `${(n.meetings / top) * 100}%` }}
                     transition={{ duration: 0.6, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] }}
@@ -102,7 +102,7 @@ function Details({
 
   return (
     <>
-      <div className="border-b border-line px-4 pt-3 pb-4">
+      <div className="px-4 pt-3 pb-4">
         <button
           type="button"
           onClick={() => onSelect(null)}
@@ -112,8 +112,8 @@ function Details({
         </button>
         <div className="flex items-start gap-3">
           <span
-            className="mt-1 size-3.5 shrink-0 rounded-full ring-4 ring-surface"
-            style={{ background: sectorColor(node.sector), boxShadow: `0 0 0 5px ${sectorColor(node.sector)}22` }}
+            className="mt-1.5 size-3 shrink-0 rounded-full"
+            style={{ background: sectorColor(node.sector) }}
           />
           <div className="min-w-0">
             <h2 className="text-base leading-snug font-semibold">{node.fullName}</h2>
@@ -127,7 +127,7 @@ function Details({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <dl className="grid grid-cols-3 divide-x divide-line border-b border-line">
+        <dl className="grid grid-cols-3">
           {[
             ['Meetings', node.meetings],
             ['Partners', partners.length],
@@ -141,13 +141,13 @@ function Details({
         </dl>
 
         {e.description && (
-          <p className="line-clamp-4 border-b border-line px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
+          <p className="line-clamp-4 px-4 py-3 text-[13px] leading-relaxed text-ink-soft">
             {e.description}
           </p>
         )}
 
         {(e.region || e.location || e.focusAreas?.length) && (
-          <dl className="space-y-2 border-b border-line px-4 py-3 text-[13px]">
+          <dl className="space-y-2 px-4 py-3 text-[13px]">
             {e.location && (
               <div className="flex justify-between gap-4">
                 <dt className="text-ink-muted">Based in</dt>
@@ -165,7 +165,7 @@ function Details({
                 <dt className="text-ink-muted">Focus areas</dt>
                 <dd className="mt-1.5 flex flex-wrap gap-1">
                   {e.focusAreas.map((f) => (
-                    <span key={f} className="rounded-md border border-line px-1.5 py-0.5 text-xs text-ink-soft">
+                    <span key={f} className="rounded-md bg-sunken px-1.5 py-0.5 text-xs text-ink-soft">
                       {f}
                     </span>
                   ))}
@@ -187,11 +187,11 @@ function Details({
                 <button
                   type="button"
                   onClick={() => onSelect(p.node.id)}
-                  className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-sunken"
+                  className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors hover:bg-sunken"
                 >
                   <Dot color={sectorColor(p.node.sector)} />
                   <span className="min-w-0 flex-1 truncate text-sm">{p.node.name}</span>
-                  <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${STRENGTH_STYLE[p.strength]}`}>
+                  <span className={`text-xs font-medium ${STRENGTH_STYLE[p.strength]}`}>
                     {p.strength}
                   </span>
                   <span className="num w-6 text-right text-sm text-ink-soft">{p.value}</span>

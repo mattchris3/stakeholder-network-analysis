@@ -318,7 +318,7 @@ export default function NetworkGraph({ nodes, links, layout, selectedId, homeId,
         </g>
       </svg>
 
-      <div className="absolute top-3 right-3 flex flex-col overflow-hidden rounded-lg border border-line bg-surface">
+      <div className="absolute top-3 right-3 flex flex-col overflow-hidden rounded-md bg-surface">
         {[
           { label: 'Zoom in', icon: 'M8 3v10M3 8h10', fn: () => zoomBy(1.3) },
           { label: 'Zoom out', icon: 'M3 8h10', fn: () => zoomBy(1 / 1.3) },
@@ -331,7 +331,7 @@ export default function NetworkGraph({ nodes, links, layout, selectedId, homeId,
             title={b.label}
             onClick={b.fn}
             className={`grid size-8 place-items-center text-ink-soft transition-colors hover:bg-sunken hover:text-ink ${
-              i > 0 ? 'border-t border-line' : ''
+              i > 0 ? ' border-line' : ''
             }`}
           >
             <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -343,7 +343,7 @@ export default function NetworkGraph({ nodes, links, layout, selectedId, homeId,
 
       {tip && (
         <div
-          className="pointer-events-none absolute z-10 w-52 rounded-lg border border-line bg-surface px-3 py-2.5 text-xs shadow-lg shadow-black/5"
+          className="pointer-events-none absolute z-10 w-52 rounded-md bg-surface px-3 py-2.5 text-xs"
           style={{
             left: Math.min(tip.x + 14, size.w - 220),
             top: Math.max(tip.y - 10, 8),
@@ -351,7 +351,7 @@ export default function NetworkGraph({ nodes, links, layout, selectedId, homeId,
         >
           <p className="text-[13px] font-semibold text-ink">{tip.node.fullName}</p>
           <p className="mt-0.5 text-ink-muted">{niceLabel(tip.node.sector)}</p>
-          <div className="mt-2 flex justify-between border-t border-line-soft pt-2">
+          <div className="mt-2 flex justify-between pt-2">
             <span className="text-ink-muted">Meetings</span>
             <span className="num text-ink">{tip.node.meetings}</span>
           </div>

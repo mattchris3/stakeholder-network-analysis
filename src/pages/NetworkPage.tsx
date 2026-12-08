@@ -78,12 +78,12 @@ export default function NetworkPage() {
     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">{data.unity?.name ?? 'Network'}</h1>
+          <h1 className="text-xl font-semibold">{data.unity?.name ?? 'Network'}</h1>
           <p className="mt-0.5 text-sm text-ink-muted">
             Links are meetings every participant has verified.
           </p>
         </div>
-        <div role="radiogroup" aria-label="Layout" data-tour="layout" className="inline-flex rounded-lg border border-line bg-surface p-0.5">
+        <div role="radiogroup" aria-label="Layout" data-tour="layout" className="inline-flex rounded-md bg-surface p-0.5">
           {LAYOUTS.map((l) => (
             <button
               key={l.value}
@@ -108,11 +108,11 @@ export default function NetworkPage() {
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-tour="stats">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 py-1 lg:grid-cols-4" data-tour="stats">
         {STAT_CARDS.map((s) => (
-          <div key={s.label} className="card px-4 py-3">
+          <div key={s.label}>
             <dt className="text-xs text-ink-muted">{s.label}</dt>
-            <dd className="num mt-1 text-2xl font-medium tracking-tight">{s.value}</dd>
+            <dd className="num mt-1 text-2xl font-medium">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -207,7 +207,7 @@ export default function NetworkPage() {
             </div>
           )}
 
-          <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-x-3 gap-y-1.5 rounded-lg border border-line bg-surface/90 px-3 py-2 text-xs text-ink-soft backdrop-blur">
+          <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-x-3 gap-y-1.5 rounded-md bg-surface px-3 py-2 text-xs text-ink-soft">
             {layout === 'funding'
               ? Object.entries(FUNDING_COLORS).map(([k, c]) => (
                   <span key={k} className="inline-flex items-center gap-1.5">

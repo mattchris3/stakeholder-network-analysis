@@ -21,7 +21,7 @@ export default function OrgDrawer({ entity, onClose, footer }: { entity: Entity 
   return (
     <Drawer open={entity !== null} onClose={onClose} title={entity?.fullName ?? entity?.name} subtitle={entity?.name} footer={footer}>
       {entity && (
-        <div className="divide-y divide-line">
+        <div className="">
           <div className="flex flex-wrap gap-1.5 px-5 py-4">
             <Badge>{label(entity.sector)}</Badge>
             <Badge tone="accent">{label(entity.approval)}</Badge>
@@ -53,7 +53,7 @@ export default function OrgDrawer({ entity, onClose, footer }: { entity: Entity 
               <h3 className="text-xs font-medium text-ink-muted">Focus areas</h3>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {entity.focusAreas!.map((f) => (
-                  <li key={f} className="rounded-md border border-line px-2 py-0.5 text-xs text-ink-soft">{f}</li>
+                  <li key={f} className="rounded-md bg-sunken px-2 py-0.5 text-xs text-ink-soft">{f}</li>
                 ))}
               </ul>
             </div>

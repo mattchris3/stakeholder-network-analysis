@@ -21,7 +21,7 @@ export default function Applications() {
           body={code ? `Share your access code ${code} with organisations you'd like to invite.` : 'New applications appear here.'}
         />
       ) : (
-        <ul className="divide-y divide-line-soft">
+        <ul className="">
           {pending
             .slice()
             .sort((a, b) => (b.appliedDate ?? '').localeCompare(a.appliedDate ?? ''))

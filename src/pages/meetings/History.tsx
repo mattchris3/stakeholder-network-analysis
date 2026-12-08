@@ -53,7 +53,7 @@ export default function History() {
       {list.length === 0 ? (
         <EmptyState title="No meetings match" body="Try another search or type." />
       ) : (
-        <ul className="divide-y divide-line-soft">
+        <ul className="">
           {list.map((m) => (
             <MeetingRow key={m.id} meeting={m} host={byId.get(m.hostId ?? '')} onOpen={() => setOpen(m)} />
           ))}

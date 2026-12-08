@@ -6,7 +6,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-xl font-semibold">{title}</h1>
         {description && <p className="mt-0.5 text-sm text-ink-muted">{description}</p>}
       </div>
       {actions}
@@ -17,7 +17,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 /** Underlined sub-navigation for a section's pages. */
 export function SubNav({ items }: { items: { to: string; label: string; badge?: number }[] }) {
   return (
-    <nav className="-mb-px flex gap-5 overflow-x-auto border-b border-line" aria-label="Section">
+    <nav className="-mb-px flex gap-5 overflow-x-auto" aria-label="Section">
       {items.map((item) => (
         <NavLink
           key={item.to}
@@ -33,7 +33,7 @@ export function SubNav({ items }: { items: { to: string; label: string; badge?: 
             <>
               {item.label}
               {item.badge ? (
-                <span className="num rounded-full bg-accent px-1.5 text-[11px] leading-[18px] text-white">{item.badge}</span>
+                <span className="num font-semibold text-accent">{item.badge}</span>
               ) : null}
               {isActive && (
                 <motion.span layoutId="subnav-underline" className="absolute inset-x-0 -bottom-px h-0.5 bg-ink" />
@@ -64,7 +64,7 @@ export function Section({
   return (
     <section className={`card overflow-hidden ${className}`}>
       {(title || actions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3 sm:px-5">
           <div>
             {title && <h2 className="text-sm font-semibold">{title}</h2>}
             {description && <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-ink-muted">{description}</p>}
@@ -79,9 +79,9 @@ export function Section({
 
 export function StatCard({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="card px-4 py-3">
+    <div>
       <dt className="text-xs text-ink-muted">{label}</dt>
-      <dd className="num mt-1 text-2xl font-medium tracking-tight">{value}</dd>
+      <dd className="num mt-1 text-2xl font-medium">{value}</dd>
       {hint && <dd className="mt-0.5 text-xs text-ink-muted">{hint}</dd>}
     </div>
   );
@@ -139,13 +139,13 @@ export function Drawer({
           <motion.aside
             role="dialog"
             aria-modal="true"
-            className="absolute inset-y-0 right-0 flex w-full max-w-lg flex-col bg-surface shadow-2xl shadow-black/10"
+            className="absolute inset-y-0 right-0 flex w-full max-w-lg flex-col bg-surface"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+            <header className="flex items-start justify-between gap-4 px-5 py-4">
               <div className="min-w-0">
                 <h2 className="text-base leading-snug font-semibold">{title}</h2>
                 {subtitle && <div className="mt-1 text-sm text-ink-muted">{subtitle}</div>}
@@ -162,7 +162,7 @@ export function Drawer({
               </button>
             </header>
             <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-            {footer && <footer className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</footer>}
+            {footer && <footer className="flex justify-end gap-2 px-5 py-3">{footer}</footer>}
           </motion.aside>
         </div>
       )}
@@ -189,9 +189,9 @@ export function BarList({
             <span className="truncate">{item.label}</span>
             <span className="num text-ink-soft">{format(item.value)}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-line-soft">
+          <div className="h-2 overflow-hidden bg-line-soft">
             <motion.div
-              className="h-full rounded-full"
+              className="h-full"
               style={{ background: item.color ?? color }}
               initial={{ width: 0 }}
               animate={{ width: `${(item.value / max) * 100}%` }}
@@ -240,7 +240,7 @@ export function ConfirmDialog({
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="confirm-title"
-            className="relative w-full max-w-sm rounded-xl bg-surface p-5 shadow-2xl shadow-black/15"
+            className="relative w-full max-w-sm rounded-md bg-surface p-5"
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98 }}
@@ -249,7 +249,7 @@ export function ConfirmDialog({
             <h2 id="confirm-title" className="font-semibold">{title}</h2>
             <div className="mt-2 text-sm leading-relaxed text-ink-soft">{body}</div>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={onCancel} className="h-9 rounded-lg px-3 text-sm font-medium text-ink-soft hover:bg-sunken hover:text-ink">
+              <button type="button" onClick={onCancel} className="h-9 rounded-md px-3 text-sm font-medium text-ink-soft hover:bg-sunken hover:text-ink">
                 Cancel
               </button>
               <button
@@ -257,7 +257,7 @@ export function ConfirmDialog({
                 autoFocus
                 disabled={busy}
                 onClick={onConfirm}
-                className={`h-9 rounded-lg px-4 text-sm font-medium text-white transition-colors disabled:opacity-60 ${
+                className={`h-9 rounded-md px-4 text-sm font-medium text-white transition-colors disabled:opacity-60 ${
                   tone === 'danger' ? 'bg-danger hover:bg-red-800' : 'bg-accent hover:bg-accent-strong'
                 }`}
               >

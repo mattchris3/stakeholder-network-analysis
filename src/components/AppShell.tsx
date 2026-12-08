@@ -116,7 +116,7 @@ export default function AppShell() {
   return (
     <TourProvider>
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur">
+      <header className="sticky top-0 z-20 bg-surface">
         <div className="flex flex-wrap items-center gap-x-4 px-4 sm:h-14 sm:flex-nowrap sm:px-6">
           <Link to="/" aria-label="Unity home" className="shrink-0">
             <Logo />
@@ -138,7 +138,7 @@ export default function AppShell() {
               >
                 {item.label}
                 {item.badge && badges[item.badge] > 0 && (
-                  <span className="num ml-1.5 rounded-full bg-accent px-1.5 text-[11px] leading-[18px] text-white" aria-label={`${badges[item.badge]} waiting`}>
+                  <span className="num ml-1.5 font-semibold text-accent" aria-label={`${badges[item.badge]} waiting`}>
                     {badges[item.badge]}
                   </span>
                 )}
@@ -165,7 +165,7 @@ export default function AppShell() {
               </svg>
               <span className="hidden md:inline">Tour</span>
             </button>
-            <span className="hidden h-8 items-center rounded-md border border-line px-2.5 text-[13px] font-medium sm:inline-flex">
+            <span className="hidden text-[13px] font-medium sm:inline">
               {session.orgName}
             </span>
             <Button

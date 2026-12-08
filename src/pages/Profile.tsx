@@ -65,9 +65,9 @@ export default function Profile() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-4">
           <section className="card overflow-hidden">
-            <div className="flex items-start gap-4 border-b border-line px-5 py-5">
+            <div className="flex items-start gap-4 px-5 py-5">
               <span
-                className="grid size-12 shrink-0 place-items-center rounded-xl text-lg font-semibold text-white"
+                className="grid size-12 shrink-0 place-items-center rounded-md text-lg font-semibold text-white"
                 style={{ background: sectorColor(org.sector ?? '') }}
                 aria-hidden="true"
               >
@@ -117,7 +117,7 @@ export default function Profile() {
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{org.description || 'No description yet.'}</p>
               )}
             </div>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line px-5 py-4 text-sm sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-3 px-5 py-4 text-sm sm:grid-cols-4">
               {details
                 .filter(([, v]) => v !== undefined && v !== '' && v !== 'Unknown')
                 .map(([k, v]) => (
@@ -143,8 +143,8 @@ export default function Profile() {
                     aria-pressed={on}
                     disabled={busy}
                     onClick={() => toggleArea(area)}
-                    className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] transition-colors disabled:opacity-60 ${
-                      on ? 'border-accent bg-accent-soft text-accent-ink' : 'border-line text-ink-soft hover:border-zinc-300 hover:text-ink'
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] transition-colors disabled:opacity-60 ${
+                      on ? 'bg-ink text-white' : 'bg-sunken text-ink-soft hover:bg-sunken-strong hover:text-ink'
                     }`}
                   >
                     <span aria-hidden="true">{on ? '✓' : '+'}</span>
@@ -182,7 +182,7 @@ export default function Profile() {
           <h4 className="mt-5 text-xs font-medium text-ink-muted">Focus areas in this network</h4>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {vocabulary.map((a) => (
-              <li key={a} className="rounded-md border border-line px-2 py-0.5 text-xs text-ink-soft">{a}</li>
+              <li key={a} className="rounded-md bg-sunken px-2 py-0.5 text-xs text-ink-soft">{a}</li>
             ))}
           </ul>
         </Section>

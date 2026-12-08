@@ -27,7 +27,7 @@ export default function Inbox() {
             action={<ButtonLink to="/app/meetings/new" size="sm">Log a meeting</ButtonLink>}
           />
         ) : (
-          <ul className="divide-y divide-line-soft">
+          <ul className="">
             {inbox.toVerify.map((m) => (
               <MeetingRow
                 key={m.id}
@@ -49,7 +49,7 @@ export default function Inbox() {
 
       {inbox.disputed.length > 0 && (
         <Section title="You disputed" description="These don't count until you withdraw the dispute." flush>
-          <ul className="divide-y divide-line-soft">
+          <ul className="">
             {inbox.disputed.map((m) => (
               <MeetingRow
                 key={m.id}
@@ -66,7 +66,7 @@ export default function Inbox() {
 
       {inbox.waitingOnOthers.length > 0 && (
         <Section title="Verified by you, waiting on others" flush>
-          <ul className="divide-y divide-line-soft">
+          <ul className="">
             {inbox.waitingOnOthers.map((m) => (
               <MeetingRow key={m.id} meeting={m} host={byId.get(m.hostId ?? '')} onOpen={() => setOpen(m)} meta={<Progress meeting={m} />} />
             ))}

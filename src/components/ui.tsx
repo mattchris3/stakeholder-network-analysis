@@ -5,10 +5,10 @@ type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60';
+  'inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60';
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-white hover:bg-accent-strong',
-  secondary: 'border border-line bg-surface text-ink hover:border-zinc-300 hover:bg-sunken',
+  secondary: 'bg-sunken text-ink hover:bg-sunken-strong',
   ghost: 'text-ink-soft hover:bg-sunken hover:text-ink',
 };
 const sizes: Record<Size, string> = {
@@ -44,10 +44,10 @@ export function ButtonLink({
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-semibold tracking-tight text-ink ${className}`}>
+    <span className={`inline-flex items-center gap-2 font-semibold text-ink ${className}`}>
       <svg viewBox="0 0 32 32" className="size-6" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#4F46E5" />
-        <g stroke="#fff" strokeWidth="2" opacity=".7">
+        <g stroke="#C7D2FE" strokeWidth="2">
           <line x1="10" y1="11" x2="21" y2="9" />
           <line x1="10" y1="11" x2="16" y2="22" />
           <line x1="21" y1="9" x2="16" y2="22" />
@@ -62,12 +62,13 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'accent' }) {
+  // Plain words in a colour: no pill, no background.
   const tones = {
-    neutral: 'bg-sunken text-ink-soft',
-    accent: 'bg-accent-soft text-accent-ink',
+    neutral: 'text-ink-soft',
+    accent: 'text-accent-ink',
   };
   return (
-    <span className={`inline-flex h-6 items-center gap-1.5 rounded-md px-2 text-xs font-medium ${tones[tone]}`}>
+    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${tones[tone]}`}>
       {children}
     </span>
   );
@@ -86,7 +87,7 @@ export function Dot({ color, size = 8 }: { color: string; size?: number }) {
 export function Spinner({ label }: { label: string }) {
   return (
     <span role="status" className="inline-flex items-center gap-2 text-sm text-ink-muted">
-      <span className="size-4 animate-spin rounded-full border-2 border-line border-t-accent" />
+      <span className="size-4 animate-spin rounded-full border-2 border-t-accent" />
       {label}
     </span>
   );
