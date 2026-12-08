@@ -54,7 +54,7 @@ export default function Settings() {
         description="The vocabulary members describe their work with. Bridges and gaps are found by comparing these, so the same analytics work for any sector."
         flush
       >
-        <form onSubmit={add} className="flex gap-2 border-b border-line-soft p-4 sm:px-5" noValidate>
+        <form onSubmit={add} className="flex gap-2 p-4 sm:px-5" noValidate>
           <div className="flex-1">
             <input
               className="field h-9"
@@ -67,7 +67,7 @@ export default function Settings() {
           </div>
           <Button type="submit" variant="primary" disabled={busy}>Add</Button>
         </form>
-        <ul className="divide-y divide-line-soft">
+        <ul className="">
           {areas.map((a) => (
             <li key={a} className="flex items-center gap-3 px-4 py-2.5 sm:px-5">
               <span className="flex-1 text-sm">{a}</span>
@@ -107,7 +107,7 @@ export default function Settings() {
         <p className="mt-3 text-xs leading-relaxed text-ink-muted">
           Organisations apply with the network ID and access code, then wait for your approval.
         </p>
-        <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-line px-3 py-2.5">
+        <label className="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-md bg-sunken px-3 py-2.5">
           <span className="text-sm">Accept new applications</span>
           <input
             type="checkbox"

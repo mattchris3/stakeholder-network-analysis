@@ -91,7 +91,7 @@ export default function LogMeeting() {
   }
 
   const err = (k: keyof MeetingDraft) => (errors[k] ? { 'aria-invalid': true, 'aria-describedby': `${k}-error` } : {});
-  const fieldClass = (k: keyof MeetingDraft) => `field ${errors[k] ? 'border-danger focus:border-danger focus:ring-danger/15' : ''}`;
+  const fieldClass = (k: keyof MeetingDraft) => `field ${errors[k] ? 'border-danger focus:border-danger' : ''}`;
 
   return (
     <form onSubmit={submit} noValidate className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -135,7 +135,7 @@ export default function LogMeeting() {
           description={`You're included as the host. ${draft.participants.length} other ${draft.participants.length === 1 ? 'organisation' : 'organisations'} selected.`}
           flush
         >
-          <div className="border-b border-line-soft p-3">
+          <div className="p-3">
             <input
               id="participants"
               className={`${fieldClass('participants')} h-9`}
@@ -152,7 +152,7 @@ export default function LogMeeting() {
               const on = draft.participants.includes(e.id);
               return (
                 <li key={e.id}>
-                  <label className={`flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 transition-colors ${on ? 'bg-accent-soft' : 'hover:bg-sunken'}`}>
+                  <label className={`flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors ${on ? 'bg-accent-soft' : 'hover:bg-sunken'}`}>
                     <input type="checkbox" className="size-4 accent-accent" checked={on} onChange={() => toggle(e.id)} />
                     <Dot color={sectorColor(e.sector ?? '')} />
                     <span className="min-w-0 flex-1">

@@ -102,16 +102,16 @@ export default function CreateNetwork() {
         <AnimatePresence mode="wait">
           {!authEnabled ? (
             <motion.div key="off" className="w-full max-w-sm text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <h1 className="text-2xl font-semibold tracking-tight">Create a network</h1>
+              <h1 className="text-2xl font-semibold">Create a network</h1>
               <p className="mt-2 text-ink-soft">Accounts aren't set up on this copy of the app. Try the admin demo to see how running a network works.</p>
               <ButtonLink to="/sign-in" className="mt-6">Back to sign in</ButtonLink>
             </motion.div>
           ) : created ? (
             <motion.div key="done" className="w-full max-w-md" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true">✓</div>
-              <h1 className="mt-4 text-center text-2xl font-semibold tracking-tight">{created.name} is ready</h1>
+              <div className="text-center text-3xl text-emerald-700" aria-hidden="true">✓</div>
+              <h1 className="mt-4 text-center text-2xl font-semibold">{created.name} is ready</h1>
               <p className="mt-2 text-center text-ink-soft">Send these to the organisations you want to invite. They apply at /join.</p>
-              <dl className="card mt-6 divide-y divide-line">
+              <dl className="card mt-6">
                 <div className="flex items-center justify-between px-4 py-3">
                   <dt className="text-sm text-ink-muted">Network ID</dt>
                   <dd className="num text-sm font-medium">{created.unityId}</dd>
@@ -125,7 +125,7 @@ export default function CreateNetwork() {
             </motion.div>
           ) : (
             <motion.form key="form" onSubmit={submit} noValidate className="w-full max-w-xl" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <h1 className="text-2xl font-semibold tracking-tight">Create a network</h1>
+              <h1 className="text-2xl font-semibold">Create a network</h1>
               <p className="mt-2 text-ink-soft">You'll be its admin: you approve members and set the focus areas they describe their work with.</p>
               <div className="card mt-6 space-y-4 p-5">
                 <Field id="name" text="Network name" error={errors.name}>
@@ -141,14 +141,14 @@ export default function CreateNetwork() {
                   <ul className="flex flex-wrap gap-1.5">
                     {areas.map((a) => (
                       <li key={a}>
-                        <button type="button" onClick={() => setAreas(areas.filter((x) => x !== a))} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-accent bg-accent-soft px-2.5 text-[13px] text-accent-ink" aria-label={`Remove ${a}`}>
+                        <button type="button" onClick={() => setAreas(areas.filter((x) => x !== a))} className="inline-flex h-7 items-center gap-1.5 rounded-md bg-ink px-2.5 text-[13px] text-white" aria-label={`Remove ${a}`}>
                           {a} <span aria-hidden="true">×</span>
                         </button>
                       </li>
                     ))}
                   </ul>
                 )}
-                <div className="grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+                <div className="grid gap-4 pt-4 sm:grid-cols-2">
                   <Field id="email" text="Your email" error={errors.email}>
                     <input id="email" type="email" autoComplete="email" className="field" placeholder="you@organisation.org" value={email} onChange={(e) => setEmail(e.target.value)} />
                   </Field>

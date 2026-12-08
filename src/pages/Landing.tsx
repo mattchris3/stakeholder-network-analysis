@@ -8,17 +8,14 @@ const REPO = 'https://github.com/mattchris3/stakeholder-network-analysis';
 
 const STEPS = [
   {
-    n: '01',
     title: 'Log a meeting',
     body: 'Any member records a meeting it took part in: who attended, the purpose and the outcome.',
   },
   {
-    n: '02',
     title: 'Everyone verifies',
     body: 'Each participant confirms or disputes it on their own. A meeting counts only once all of them approve.',
   },
   {
-    n: '03',
     title: 'The map updates',
     body: 'Verified meetings become links. Strength, clusters and gaps are recalculated from the record.',
   },
@@ -55,10 +52,10 @@ export default function Landing() {
           <Logo />
         </Link>
         <nav className="flex items-center gap-1">
-          <a href="#how" className="hidden h-8 items-center rounded-lg px-3 text-[13px] text-ink-soft hover:text-ink sm:inline-flex">
+          <a href="#how" className="hidden h-8 items-center rounded-md px-3 text-[13px] text-ink-soft hover:text-ink sm:inline-flex">
             How it works
           </a>
-          <a href={REPO} className="hidden h-8 items-center rounded-lg px-3 text-[13px] text-ink-soft hover:text-ink sm:inline-flex">
+          <a href={REPO} className="hidden h-8 items-center rounded-md px-3 text-[13px] text-ink-soft hover:text-ink sm:inline-flex">
             GitHub
           </a>
           <ButtonLink to="/sign-in" size="sm" variant="ghost">
@@ -73,15 +70,12 @@ export default function Landing() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-20 sm:px-6 md:grid-cols-[1.05fr_1fr] md:pt-20">
           <div>
-            <motion.p {...rise} transition={{ duration: 0.5 }} className="eyebrow">
-              Stakeholder network analysis
-            </motion.p>
             <motion.h1
               {...rise}
               transition={{ duration: 0.6, delay: 0.05 }}
-              className="mt-4 text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl"
+              className="text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl lg:text-6xl"
             >
-              See who really works with whom.
+              See who really works with whom
             </motion.h1>
             <motion.p
               {...rise}
@@ -114,24 +108,22 @@ export default function Landing() {
             className="card relative overflow-hidden p-4 sm:p-6"
           >
             <HeroGraph />
-            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md bg-canvas/90 px-2.5 py-1.5 text-xs text-ink-soft sm:bottom-6 sm:left-6">
+            <div className="absolute bottom-4 left-4 flex items-center gap-2 text-xs text-ink-soft sm:bottom-6 sm:left-6">
               <span className="size-2 rounded-full bg-accent" />
               WHO's verified partnerships
             </div>
           </motion.div>
         </section>
 
-        <section id="how" className="border-y border-line bg-surface">
+        <section id="how" className="bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-            <p className="eyebrow">How it works</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.02em] text-balance">
-              A shared logbook instead of a survey, so no one can inflate their own position.
+            <h2 className="max-w-2xl text-3xl font-semibold text-balance">
+              A shared logbook instead of a survey, so no one can inflate their own position
             </h2>
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {STEPS.map((s) => (
-                <li key={s.n} className="border-t border-line pt-5">
-                  <span className="num text-sm text-accent">{s.n}</span>
-                  <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
+                <li key={s.title}>
+                  <h3 className="text-lg font-semibold">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-ink-soft">{s.body}</p>
                 </li>
               ))}
@@ -140,18 +132,18 @@ export default function Landing() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-3">
             {FEATURES.map((f) => (
-              <div key={f.title} className="card p-6">
+              <div key={f.title}>
                 <h3 className="font-semibold">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{f.body}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-xl bg-ink px-6 py-8 text-white sm:flex-row sm:items-center sm:px-8">
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-md bg-ink px-6 py-8 text-white sm:flex-row sm:items-center sm:px-8">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight">Explore the sample network</h2>
-              <p className="mt-1 text-white/70">Sign in as WHO: log, verify and explore. Nothing you do there is saved.</p>
+              <h2 className="text-xl font-semibold">Explore the sample network</h2>
+              <p className="mt-1 text-zinc-300">Sign in as WHO: log, verify and explore. Nothing you do there is saved.</p>
             </div>
             <Button variant="primary" size="lg" onClick={startDemo}>
               Try the demo
@@ -161,7 +153,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:justify-between sm:px-6">
           <p>Final-year Computer Science project, Queen's University Belfast.</p>
           <p>

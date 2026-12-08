@@ -67,7 +67,7 @@ export default function SignIn() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-sm"
         >
-          <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+          <h1 className="text-2xl font-semibold">Sign in</h1>
           <p className="mt-2 text-ink-soft">Members and network admins use the same sign-in.</p>
 
           {authEnabled ? (
@@ -100,14 +100,14 @@ export default function SignIn() {
                   onChange={(e) => { setPassword(e.target.value); setError(null); }}
                 />
               </div>
-              {error && <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
-              {notice && <p role="status" className="rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-ink">{notice}</p>}
+              {error && <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm text-danger">{error}</p>}
+              {notice && <p role="status" className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-ink">{notice}</p>}
               <Button type="submit" variant="primary" className="w-full" disabled={busy}>
                 {busy ? 'Signing in…' : 'Sign in'}
               </Button>
             </form>
           ) : (
-            <p className="mt-8 rounded-lg bg-sunken px-3 py-2.5 text-sm text-ink-soft">
+            <p className="mt-8 rounded-md bg-sunken px-3 py-2.5 text-sm text-ink-soft">
               Accounts aren't set up on this copy of the app. The demo below shows every feature.
             </p>
           )}
@@ -124,7 +124,7 @@ export default function SignIn() {
           </div>
           <p className="mt-3 text-center text-sm text-ink-muted">Opens the sample network. Nothing is saved.</p>
 
-          <div className="mt-10 space-y-2 border-t border-line pt-6 text-center text-sm text-ink-soft">
+          <div className="mt-10 space-y-2 pt-6 text-center text-sm text-ink-soft">
             <p>
               Your organisation was invited?{' '}
               <Link to="/join" className="font-medium text-accent underline-offset-4 hover:underline">Apply to join</Link>

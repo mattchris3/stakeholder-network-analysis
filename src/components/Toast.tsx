@@ -32,7 +32,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto flex max-w-md items-center gap-2.5 rounded-lg px-4 py-2.5 text-sm shadow-lg shadow-black/10 ${
+              className={`pointer-events-auto flex max-w-md items-center gap-2.5 rounded-md px-4 py-2.5 text-sm ${
                 t.tone === 'error' ? 'bg-danger text-white' : 'bg-ink text-white'
               }`}
               role={t.tone === 'error' ? 'alert' : 'status'}

@@ -20,12 +20,6 @@ export default function Activity() {
         <div className="h-[260px]">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={months} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
-              <defs>
-                <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#4F46E5" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#4F46E5" stopOpacity={0} />
-                </linearGradient>
-              </defs>
               <CartesianGrid vertical={false} stroke="#F1F0EE" />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#6B6B73' }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#6B6B73' }} axisLine={false} tickLine={false} />
@@ -38,7 +32,7 @@ export default function Activity() {
                 dataKey="count"
                 stroke="#4F46E5"
                 strokeWidth={2}
-                fill="url(#activityFill)"
+                fill="#EEF2FF"
                 dot={{ r: 3, fill: '#4F46E5', strokeWidth: 0 }}
                 activeDot={{ r: 5 }}
                 animationDuration={800}

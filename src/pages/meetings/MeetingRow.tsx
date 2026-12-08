@@ -13,7 +13,7 @@ export function Progress({ meeting }: { meeting: Meeting }) {
         {meeting.participants.map((id) => {
           const s = meeting.approvals?.[id] ?? 'pending';
           const c = s === 'approved' ? 'bg-emerald-500' : s === 'disputed' ? 'bg-danger' : 'bg-line';
-          return <span key={id} className={`h-1.5 w-3 rounded-full ${c}`} />;
+          return <span key={id} className={`h-1.5 w-3 ${c}`} />;
         })}
       </span>
       <span className="num text-xs text-ink-muted">

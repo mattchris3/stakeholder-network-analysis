@@ -222,7 +222,7 @@ function TourOverlay({ steps, onClose }: { steps: TourStep[]; onClose: () => voi
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
         tabIndex={-1}
-        className="absolute rounded-xl bg-surface p-5 shadow-2xl shadow-black/20 outline-none"
+        className="absolute rounded-md bg-surface p-5 outline-none"
         style={{ width: cardW }}
         initial={false}
         animate={{ left, top }}
@@ -257,7 +257,7 @@ function TourOverlay({ steps, onClose }: { steps: TourStep[]; onClose: () => voi
               <button
                 type="button"
                 onClick={() => setIndex((i) => i - 1)}
-                className="h-8 rounded-lg px-3 text-[13px] font-medium text-ink-soft hover:bg-sunken hover:text-ink"
+                className="h-8 rounded-md px-3 text-[13px] font-medium text-ink-soft hover:bg-sunken hover:text-ink"
               >
                 Back
               </button>
@@ -265,7 +265,7 @@ function TourOverlay({ steps, onClose }: { steps: TourStep[]; onClose: () => voi
             <button
               type="button"
               onClick={() => (last ? onClose() : setIndex((i) => i + 1))}
-              className="h-8 rounded-lg bg-accent px-3.5 text-[13px] font-medium text-white hover:bg-accent-strong"
+              className="h-8 rounded-md bg-accent px-3.5 text-[13px] font-medium text-white hover:bg-accent-strong"
             >
               {last ? 'Done' : index === 0 ? 'Show me' : 'Next'}
             </button>

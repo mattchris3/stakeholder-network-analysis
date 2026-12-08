@@ -162,9 +162,8 @@ export default function Join() {
             <motion.form key="code" onSubmit={checkCode} noValidate className="w-full max-w-sm space-y-4"
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -16 }}>
               <div>
-                <p className="eyebrow">Step 1 of 2</p>
-                <h1 className="mt-2 text-2xl font-semibold tracking-tight">Join a network</h1>
-                <p className="mt-2 text-ink-soft">Enter the network ID and access code from the network's admin.</p>
+                <h1 className="text-2xl font-semibold">Join a network</h1>
+                <p className="mt-2 text-ink-soft">Step 1 of 2: enter the network ID and access code from the network's admin.</p>
               </div>
               <Field id="unityId" text="Network ID">
                 <input id="unityId" className="field num" placeholder="UNITY-GLOBHEALTH-2025" value={unityId} onChange={(e) => setUnityId(e.target.value)} />
@@ -182,11 +181,10 @@ export default function Join() {
           {step === 'details' && unity && (
             <motion.form key="details" onSubmit={submit} noValidate className="w-full max-w-2xl"
               initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }}>
-              <p className="eyebrow">Step 2 of 2</p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight">Apply to {unity.name}</h1>
-              <p className="mt-2 text-ink-soft">The network's admin reviews every application.</p>
+              <h1 className="text-2xl font-semibold">Apply to {unity.name}</h1>
+              <p className="mt-2 text-ink-soft">Step 2 of 2. The network's admin reviews every application.</p>
               {isDemo && (
-                <p className="mt-4 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-ink">
+                <p className="mt-4 rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-ink">
                   This is the shared demo network, so your application won't be saved.
                 </p>
               )}
@@ -220,7 +218,7 @@ export default function Join() {
                       return (
                         <button key={a} type="button" aria-pressed={on}
                           onClick={() => set('focusAreas', on ? draft.focusAreas.filter((x) => x !== a) : [...draft.focusAreas, a])}
-                          className={`h-8 rounded-full border px-3 text-[13px] transition-colors ${on ? 'border-accent bg-accent-soft text-accent-ink' : 'border-line text-ink-soft hover:text-ink'}`}>
+                          className={`h-8 rounded-md px-3 text-[13px] transition-colors ${on ? 'bg-ink text-white' : 'bg-sunken text-ink-soft hover:bg-sunken-strong hover:text-ink'}`}>
                           {a}
                         </button>
                       );
@@ -229,7 +227,7 @@ export default function Join() {
                   {errors.focusAreas && <p className="mt-1.5 text-xs text-danger">{errors.focusAreas}</p>}
                 </fieldset>
                 {!isDemo && (
-                  <div className="grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+                  <div className="grid gap-4 pt-4 sm:grid-cols-2">
                     <Field id="email" text="Your email" error={errors.email}>
                       <input id="email" type="email" autoComplete="email" className="field" placeholder="name@organisation.org" value={draft.email} onChange={(e) => set('email', e.target.value)} />
                     </Field>
@@ -249,8 +247,8 @@ export default function Join() {
 
           {step === 'done' && (
             <motion.div key="done" className="w-full max-w-sm text-center" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="mx-auto grid size-12 place-items-center rounded-full bg-emerald-50 text-emerald-700" aria-hidden="true">✓</div>
-              <h1 className="mt-4 text-2xl font-semibold tracking-tight">Application sent</h1>
+              <div className="text-center text-3xl text-emerald-700" aria-hidden="true">✓</div>
+              <h1 className="mt-4 text-2xl font-semibold">Application sent</h1>
               <p className="mt-2 text-ink-soft">
                 {isDemo
                   ? 'In a real network, the admin would now review it. Nothing was saved.'

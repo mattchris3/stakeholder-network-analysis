@@ -37,15 +37,13 @@ export default function HeroGraph() {
               x2={pos[t].x}
               y2={pos[t].y}
               strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0, stroke: '#D6D3D1' }}
+              initial={{ pathLength: 0, stroke: '#D6D3D1' }}
               animate={{
                 pathLength: 1,
-                opacity: focus ? 0.85 : 0.6,
-                stroke: focus ? '#4F46E5' : '#D6D3D1',
+                stroke: focus ? '#6366F1' : '#D6D3D1',
               }}
               transition={{
                 pathLength: { duration: 0.7, delay: 0.25 + i * 0.05, ease: [0.22, 1, 0.36, 1] },
-                opacity: { duration: 0.3, delay: 0.25 + i * 0.05 },
                 stroke: { duration: 0.5, delay: 1.6 },
               }}
               strokeWidth={1 + w * 0.7}
@@ -68,10 +66,10 @@ export default function HeroGraph() {
                 cy={n.y}
                 r={n.r + 7}
                 fill="none"
-                stroke="#4F46E5"
+                stroke="#C7D2FE"
                 strokeWidth={2}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.35 }}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 1.6, duration: 0.5 }}
               />
             )}

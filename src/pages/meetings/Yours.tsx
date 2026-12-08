@@ -19,7 +19,7 @@ export default function Yours() {
           action={<ButtonLink to="/app/meetings/new" size="sm" variant="primary">Log a meeting</ButtonLink>}
         />
       ) : (
-        <ul className="divide-y divide-line-soft">
+        <ul className="">
           {inbox.hosted.map((m) => (
             <MeetingRow
               key={m.id}

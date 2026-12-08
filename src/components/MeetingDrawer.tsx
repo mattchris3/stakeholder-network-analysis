@@ -6,20 +6,20 @@ import { Drawer } from './layout';
 import { Badge, Dot } from './ui';
 
 export const APPROVAL_STYLE: Record<string, { text: string; className: string }> = {
-  approved: { text: 'Verified', className: 'bg-emerald-50 text-emerald-800' },
-  pending: { text: 'Waiting', className: 'bg-amber-50 text-amber-800' },
-  disputed: { text: 'Disputed', className: 'bg-danger-soft text-danger' },
+  approved: { text: 'Verified', className: 'text-emerald-700' },
+  pending: { text: 'Waiting', className: 'text-amber-800' },
+  disputed: { text: 'Disputed', className: 'text-danger' },
 };
 
 export const STATUS_STYLE: Record<string, { text: string; className: string }> = {
-  confirmed: { text: 'Confirmed', className: 'bg-emerald-50 text-emerald-800' },
-  pending: { text: 'Awaiting verification', className: 'bg-amber-50 text-amber-800' },
-  disputed: { text: 'Disputed', className: 'bg-danger-soft text-danger' },
+  confirmed: { text: 'Confirmed', className: 'text-emerald-700' },
+  pending: { text: 'Awaiting verification', className: 'text-amber-800' },
+  disputed: { text: 'Disputed', className: 'text-danger' },
 };
 
 export function StatusPill({ status }: { status: string }) {
   const s = STATUS_STYLE[status] ?? { text: label(status), className: 'bg-sunken text-ink-soft' };
-  return <span className={`inline-flex h-6 items-center rounded-md px-2 text-xs font-medium ${s.className}`}>{s.text}</span>;
+  return <span className={`text-sm font-medium ${s.className}`}>{s.text}</span>;
 }
 
 export default function MeetingDrawer({
@@ -45,7 +45,7 @@ export default function MeetingDrawer({
       footer={footer}
     >
       {meeting && (
-        <div className="divide-y divide-line">
+        <div className="">
           <div className="flex flex-wrap gap-1.5 px-5 py-4">
             <StatusPill status={meeting.status} />
             {meeting.type && <Badge>{label(meeting.type)}</Badge>}
@@ -67,7 +67,7 @@ export default function MeetingDrawer({
                       <span className="block truncate text-sm font-medium">{e?.fullName ?? e?.name ?? id}</span>
                       {meeting.hostId === id && <span className="text-xs text-ink-muted">Host</span>}
                     </span>
-                    <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${a.className}`}>{a.text}</span>
+                    <span className={`text-xs font-medium ${a.className}`}>{a.text}</span>
                   </li>
                 );
               })}

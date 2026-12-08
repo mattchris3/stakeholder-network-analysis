@@ -78,7 +78,7 @@ export default function Influence() {
             </thead>
             <tbody className="divide-y divide-line-soft">
               {scores.map((s, i) => (
-                <tr key={s.entity.id} className={s.entity.id === session.orgId ? 'bg-accent-soft/50' : ''}>
+                <tr key={s.entity.id} className={s.entity.id === session.orgId ? 'bg-accent-soft' : ''}>
                   <td className="num py-2.5 pr-3 pl-5 text-ink-muted">{i + 1}</td>
                   <td className="px-3">
                     <span className="flex items-center gap-2">
@@ -92,8 +92,8 @@ export default function Influence() {
                   <td className="num px-3 text-right">{s.bridge}</td>
                   <td className="pr-5 pl-3">
                     <span className="flex items-center gap-2">
-                      <span className="h-1.5 flex-1 rounded-full bg-line-soft">
-                        <span className="block h-full rounded-full bg-accent" style={{ width: `${s.score}%` }} />
+                      <span className="h-1.5 flex-1 bg-line-soft">
+                        <span className="block h-full bg-accent" style={{ width: `${s.score}%` }} />
                       </span>
                       <span className="num w-7 text-right font-medium">{s.score}</span>
                     </span>

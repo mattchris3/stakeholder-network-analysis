@@ -69,7 +69,7 @@ export default function Members() {
 
       {inactive.length > 0 && (
         <Section title="Rejected and removed" description="Not part of the network. Restore anyone added by mistake." flush>
-          <ul className="divide-y divide-line-soft">
+          <ul className="">
             {inactive.map((e) => (
               <li key={e.id} className="flex items-center gap-3 px-4 py-2.5 sm:px-5">
                 <Dot color={sectorColor(e.sector ?? '')} />
